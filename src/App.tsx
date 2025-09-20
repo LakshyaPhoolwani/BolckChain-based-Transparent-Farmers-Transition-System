@@ -19,6 +19,8 @@ import { QRScanner } from './components/QR/QRScanner';
 import { QRGenerator } from './components/QR/QRGenerator';
 import { OrderManagement } from './components/Orders/OrderManagement';
 import { LogisticsTracking } from './components/Logistics/LogisticsTracking';
+import { OrdersAndLogistics } from './components/Orders/OrdersAndLogistics';
+import { BuyProducts } from './components/Products/BuyProducts';
 import { SmartContractManager } from './components/SmartContracts/SmartContractManager';
 import { BatchVerification } from './components/Verification/BatchVerification';
 import { SalesTracking } from './components/Sales/SalesTracking';
@@ -156,14 +158,22 @@ const AppContent: React.FC = () => {
       case 'orders':
         return (
           <div className="space-y-6">
-            <OrderManagement />
+            <OrdersAndLogistics />
+          </div>
+        );
+      
+      case 'buy-products':
+        return (
+          <div className="space-y-6">
+            <h1 className="text-2xl font-bold text-gray-900">Buy Products</h1>
+            <BuyProducts />
           </div>
         );
       
       case 'logistics':
         return (
           <div className="space-y-6">
-            <LogisticsTracking />
+            <OrdersAndLogistics />
           </div>
         );
       

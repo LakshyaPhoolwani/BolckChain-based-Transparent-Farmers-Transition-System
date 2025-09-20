@@ -47,13 +47,16 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange, isOpen
         { id: 'active-transactions', label: 'Active Transactions', icon: BarChart3 },
       ],
       distributor: [
+        { id: 'buy-products', label: 'Buy Products', icon: ShoppingCart },
         { id: 'orders', label: t('order_status'), icon: ShoppingCart },
         { id: 'verification', label: t('batch_verification'), icon: Shield },
         { id: 'scan', label: t('qr_codes'), icon: QrCode },
         { id: 'logistics', label: t('logistics'), icon: Truck },
         { id: 'contracts', label: t('smart_contracts'), icon: FileText },
+        { id: 'farmer-details', label: 'Farmer Details', icon: Users },
       ],
       retailer: [
+        { id: 'buy-products', label: 'Buy Products', icon: ShoppingCart },
         { id: 'orders', label: t('order_status'), icon: ShoppingCart },
         { id: 'verification', label: t('batch_verification'), icon: Shield },
         { id: 'scan', label: t('qr_codes'), icon: QrCode },
@@ -68,7 +71,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange, isOpen
         { id: 'certificates', label: 'Certificates', icon: FileText },
         { id: 'contracts', label: t('smart_contracts'), icon: FileText },
         { id: 'logistics', label: t('logistics'), icon: Truck },
-        { id: 'farmer-details', label: 'Farmer Details', icon: Users },
       ],
       admin: [
         { id: 'user-management', label: 'User Management', icon: Users },

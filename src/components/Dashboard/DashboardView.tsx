@@ -281,18 +281,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onTabChange }) => 
               {(user?.role === 'distributor' || user?.role === 'retailer') && (
                 <>
                   <button 
+                    onClick={() => onTabChange('buy-products')}
+                    className="w-full text-left p-4 rounded-2xl border border-gray-200/50 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:border-green-300 hover:shadow-lg transition-all duration-300 transform hover:scale-[1.02] group"
+                  >
+                    <div className="font-semibold text-gray-900 text-base group-hover:text-green-700 transition-colors">Buy Products</div>
+                    <div className="text-sm text-gray-500 mt-1">Browse and purchase agricultural products</div>
+                  </button>
+                  <button 
                     onClick={() => onTabChange('scan')}
                     className="w-full text-left p-4 rounded-2xl border border-gray-200/50 hover:bg-gradient-to-r hover:from-blue-50 hover:to-indigo-50 hover:border-blue-300 hover:shadow-lg transition-all duration-300 transform hover:scale-[1.02] group"
                   >
                     <div className="font-semibold text-gray-900 group-hover:text-blue-700 transition-colors">Scan QR Code</div>
                     <div className="text-sm text-gray-500 mt-1">Verify and update product status</div>
-                  </button>
-                  <button 
-                    onClick={() => onTabChange('logistics')}
-                    className="w-full text-left p-4 rounded-2xl border border-gray-200/50 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 hover:border-purple-300 hover:shadow-lg transition-all duration-300 transform hover:scale-[1.02] group"
-                  >
-                    <div className="font-semibold text-gray-900 group-hover:text-purple-700 transition-colors">Update Logistics</div>
-                    <div className="text-sm text-gray-500 mt-1">Track product movement</div>
                   </button>
                 </>
               )}

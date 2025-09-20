@@ -2,12 +2,18 @@ import React, { useState } from 'react';
 import { LogIn, Leaf } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { UserRole } from '../../types';
+import { SignUpForm } from './SignUpForm';
 
 export const LoginForm: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState<UserRole>('farmer');
+  const [showSignUp, setShowSignUp] = useState(false);
   const { login, loading } = useAuth();
+
+  if (showSignUp) {
+    return <SignUpForm onBackToLogin={() => setShowSignUp(false)} />;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,6 +102,18 @@ export const LoginForm: React.FC = () => {
               )}
             </button>
           </form>
+
+          <div className="mt-6 text-center">
+            <p className="text-sm text-gray-600">
+              Don't have an account?{' '}
+              <button
+                onClick={() => setShowSignUp(true)}
+                className="text-green-600 hover:text-green-700 font-medium"
+              >
+                Sign up here
+              </button>
+            </p>
+          </div>
 
           <div className="mt-6 p-4 bg-gray-50 rounded-lg">
             <p className="text-sm text-gray-600">

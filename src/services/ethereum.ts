@@ -120,11 +120,18 @@ class EthereumService {
   async connectWallet(): Promise<WalletInfo> {
     try {
       if (!this.provider) {
-        await this.initialize();
+        const initialized = await this.initialize();
+        if (!initialized) {
+          throw new Error('MetaMask not detected. Please install MetaMask extension.');
+        }
       }
 
       // Request account access
-      await window.ethereum.request({ method: 'eth_requestAccounts' });
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      
+      if (!accounts || accounts.length === 0) {
+        throw new Error('No accounts found. Please unlock MetaMask.');
+      }
       
       this.signer = await this.provider!.getSigner();
       this.contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, this.signer);
@@ -143,6 +150,16 @@ class EthereumService {
       };
     } catch (error) {
       console.error('Failed to connect wallet:', error);
+      
+      // Provide user-friendly error messages
+      if (error.code === 4001) {
+        throw new Error('Connection rejected by user');
+      } else if (error.code === -32002) {
+        throw new Error('Connection request already pending');
+      } else if (error.message.includes('MetaMask')) {
+        throw new Error('MetaMask not detected. Please install MetaMask extension.');
+      }
+      
       throw error;
     }
   }
